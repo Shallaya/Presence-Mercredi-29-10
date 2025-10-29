@@ -1,0 +1,145 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pageTitle }} - Formation PHP
+{% endblock %}
+
+{% block body %}
+<div class="projet-poo-page">
+
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <h1 class="header-title">Projet POO // Exo</h1>				
+        </div>
+    </div>
+</header>
+
+
+<main class="main-content">
+<div class="container">
+
+<div class="exercices-section">
+    <div class="exercices-list">
+        {% for jour, listeExos in exercices %}
+            <h3>{{ jour|capitalize }}</h3>
+            {% for exercice in listeExos %}
+                <div class="exercice-card">
+                    <div class="exercice-header">
+                        <h4>{{ exercice.titre }}</h4>
+                        <div class="exercice-meta">
+                            <span class="difficulty difficulty-{{ exercice.difficulte|lower|replace({' ': '-'}) }}">
+                                {{ exercice.difficulte }}
+                            </span>
+                            <span class="time">{{ exercice.temps }}</span>
+                        </div>
+                    </div>
+                    <p class="exercice-consigne">{{ exercice.consigne }}</p>
+                    <div class="exercice-skills">
+                        {% for competence in exercice.competences %}
+                            <span class="skill-tag">{{ competence }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="exercice-card"></div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>
+
+</div>
+</main>
+</div>
+
+<style>
+/* Styles extraits pour les exercices */
+.exercices-list { display: grid; gap: 1.5rem; }
+
+.exercice-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--poo-accent, #e74c3c);
+}
+
+.exercice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.exercice-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.difficulty {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+.difficulty-facile { background: var(--poo-success, #27ae60); color: white; }
+.difficulty-moyen { background: var(--poo-warning, #f39c12); color: white; }
+.difficulty-difficile { background: var(--poo-accent, #e74c3c); color: white; }
+.difficulty-expert { background: #2c3e50; color: white; }
+
+.time {
+    background: #6c757d;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.exercice-consigne {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.exercice-skills, .skill-tag {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    background: rgba(155, 89, 182, 0.1);
+    color: var(--poo-primary, #9b59b6);
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(155, 89, 182, 0.3);
+}
+</style>
+
+<script>
+		
+
+		// Animation d'apparition des cartes
+		const observerOptions = {
+			threshold: 0.1,
+			rootMargin: '0px 0px -50px 0px'
+		};
+
+		const animateCards = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.style.opacity = '1';
+					entry.target.style.transform = 'translateY(0)';
+				}
+			});
+		}, observerOptions);
+
+		// Appliquer l'animation aux éléments
+		document.querySelectorAll('.exercice-card, .classe-card, .analogy-card').forEach(card => {
+			card.style.opacity = '0';
+			card.style.transform = 'translateY(30px)';
+			card.style.transition = 'all 0.6s ease';
+			animateCards.observe(card);
+		});
+	</script>
+{% endblock %}
