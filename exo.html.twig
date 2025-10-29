@@ -40,7 +40,20 @@
                         {% endfor %}
                     </div>
                 </div>
-                <div class="exercice-card"></div>
+                
+                {% set jourReponses = reponses[jour] ?? {} %}
+                {% set rep = jourReponses[exercice.titre] ?? null %}
+                {% if rep %}
+                    <div class="exercice-card reponse-card">
+                        <div class="exercice-header">
+                            <h4>Réponse</h4>
+                        </div>
+                        <div class="exercice-consigne">
+                            <pre><code>{{ rep|raw }}</code></pre>
+                        </div>
+                    </div>
+                {% endif %}
+
             {% endfor %}
         {% endfor %}
     </div>
@@ -113,6 +126,23 @@
     border-radius: 15px;
     font-size: 0.8rem;
     border: 1px solid rgba(155, 89, 182, 0.3);
+}
+
+/* Style pour la carte de réponse sous chaque exercice */
+.reponse-card {
+    margin-top: 0.75rem;
+    background: #fbfbfb;
+    border-left: 5px solid #2ecc71;
+}
+.reponse-card .exercice-consigne {
+    font-family: monospace;
+    white-space: pre-wrap;
+    background: transparent;
+    margin: 0;
+}
+
+.rouge {
+    color: red;
 }
 </style>
 

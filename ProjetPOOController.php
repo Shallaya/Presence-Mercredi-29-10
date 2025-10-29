@@ -313,9 +313,137 @@ final class ProjetPOOController extends AbstractController
             ]
         ];
 
+        $reponses = [
+            'jour1' => [
+                'Créer votre premier jeu' => 'class JeuVideo {
+                        public $nom;
+                        public $prix;
+                        public $plateforme;
+                        
+                        public function __construct($nom, $prix, $plateforme) {
+                            $this->nom = $nom;
+                            $this->prix = $prix;
+                            $this->plateforme = $plateforme;
+                        }}
+
+                    $monJeuVideo = new JeuVideo("Call of Duty", 60, "PS5");
+                    
+                    print_r($monJeuVideo);
+                    <span class="rouge">// affiche: JeuVideo Object ( [nom] => Call of Duty [prix] => 60 [plateforme] => PS5 )</span>',
+                'Le stock du magasin' => 'class JeuVideo {
+                        public $nom;
+                        public $prix;
+                        public $plateforme;
+                        public $stock;
+                        
+                        public function __construct($nom, $prix, $plateforme, $stock) {
+                            $this->nom = $nom;
+                            $this->prix = $prix;
+                            $this->plateforme = $plateforme;
+                            $this->stock = $stock;
+                        }
+                            
+                        public function verifStock() {
+                            if ($this->stock < 1) {
+                                echo "Rupture";
+                            } else {
+                                echo "En stock";
+                            }
+                        }}
+
+                    $monJeuVideo = new JeuVideo("Call of Duty", 60, "PS5", 3);
+                    <span class="rouge">// affiche: JeuVideo Object ( [nom] => Call of Duty [prix] => 60 [plateforme] => PS5 [stock] => 0 )</span>
+                    echo verifStock();
+                    <span class="rouge">// affiche: Rupture</span>',
+                'Catalogue de jeux' => 'class JeuVideo {
+                        public $nom;
+                        public $prix;
+                        public $plateforme;
+                        public $stock;
+                        
+                        public function __construct($nom, $prix, $plateforme, $stock) {
+                            $this->nom = $nom;
+                            $this->prix = $prix;
+                            $this->plateforme = $plateforme;
+                            $this->stock = $stock;
+                        }
+                            
+                        public function verifStock() {
+                            if ($this->stock < 1) {
+                                echo "Rupture";
+                            } else {
+                                echo "En stock";
+                            }
+                        }
+
+                        public function afficherInfos() {
+                            echo "Jeu: " . $this->nom . "[br>";
+                            echo "Prix: " . $this->prix . " euros [br>";
+                            echo "Plateforme: " . $this->plateforme . "[br>";
+                            echo "Stock: " . $this->stock . "[br>";
+                        }}
+
+                    $jeuxVideos = [
+                        new JeuVideo("Subnautica", 45, "Nintendo Switch", 5),
+                        new JeuVideo("Morrowind", 20, "Xbox One", 2),
+                        new JeuVideo("Half Life", 10, "PC", 3),
+                        new JeuVideo("Obduction", 40, "PS4", 2),
+                        new JeuVideo("Minecraft", 25, "PS5", 0),
+                    ];
+
+                    foreach ($jeuxVideos as $jeu) {
+                        $jeu->afficherInfos();
+                        $jeu->verifStock();
+                        echo "[br>[br>";
+                    }
+                    <span class="rouge">// affiche:
+                    Jeu: Subnautica
+                    Prix: 45 euros
+                    Plateforme: Nintendo Switch
+                    Stock: 5
+                    En stock
+
+                    Jeu: Morrowind
+                    Prix: 20 euros
+                    Plateforme: Xbox One
+                    Stock: 2
+                    En stock
+
+                    Jeu: Half Life
+                    Prix: 25 euros
+                    Plateforme: Xbox serie
+                    Stock: 3
+                    En stock
+
+                    Jeu: Legend of Grimrock
+                    Prix: 20 euros
+                    Plateforme: PC
+                    Stock: 2
+                    En stock
+
+                    Jeu: Minecraft
+                    Prix: 25 euros
+                    Plateforme: PS5
+                    Stock: 0
+                    Rupture
+                    </span>'
+            ],
+            'jour2' => [
+                'Protection des données' => 'J21',
+                'Hiérarchie client' => 'J22',
+                'Gestion des âges' => 'J23'
+            ],
+            'jour3' => [
+                'Panier polymorphe' => 'J31',
+                'Système de paiement' => 'J32',
+                'Magasin complet' => 'J33'
+            ]
+        ];
+ 
         return $this->render('projet_poo/exo.html.twig', [
             'pageTitle' => 'Exercices POO - Commerce Jeux Vidéo',
             'exercices' => $exercices,
+            'reponses' => $reponses,
         ]);
     }
 
